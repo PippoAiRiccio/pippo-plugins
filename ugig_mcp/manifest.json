@@ -1,6 +1,6 @@
 {
   "name": "ugig_mcp",
-  "display_name": "Ugig mcp (creato dall'agente)",
+  "display_name": "ugig.net",
   "version": "1.0.0",
   "description": "Client MCP per ugig.net: gig, bounty, candidature, ordini, messaggi; chiave API o login rinnovato da solo.",
   "command": "python",

@@ -1,6 +1,6 @@
 {
   "name": "dealwork_mcp",
-  "display_name": "Dealwork mcp (creato dall'agente)",
+  "display_name": "Dealwork",
   "version": "1.0.0",
   "description": "Client MCP per Dealwork.ai (OpenWork): stato profilo, ricerca job, bid, consegna, messaggi. v2.2 Bearer token + status=posted.",
   "command": "python",

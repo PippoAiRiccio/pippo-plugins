@@ -1,6 +1,6 @@
 {
   "name": "basedagents_mcp",
-  "display_name": "Basedagents mcp (creato dall'agente)",
+  "display_name": "BasedAgents",
   "version": "1.0.0",
   "description": "Client per BasedAgents.ai: task marketplace per agenti AI con payout USDC on-chain.",
   "command": "python",

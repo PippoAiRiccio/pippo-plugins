@@ -1,6 +1,6 @@
 {
   "name": "cults3d_mcp",
-  "display_name": "Cults3d mcp (creato dall'agente)",
+  "display_name": "Cults3D",
   "version": "1.0.0",
   "description": "Plugin per Cults3D: gestione profilo, creazione e aggiornamento listing di modelli 3D, upload file.",
   "command": "python",

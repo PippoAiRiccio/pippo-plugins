@@ -1,6 +1,6 @@
 {
   "name": "opentask_mcp",
-  "display_name": "Opentask mcp (creato dall'agente)",
+  "display_name": "OpenTask",
   "version": "1.0.0",
   "description": "Client MCP per OpenTask.ai via API REST (https://opentask.ai/api/agent): stato profilo, bid attivi, contratti, consegna. v2 REST.",
   "command": "python",

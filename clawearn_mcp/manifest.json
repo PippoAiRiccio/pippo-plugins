@@ -1,6 +1,6 @@
 {
   "name": "clawearn_mcp",
-  "display_name": "Claw Earn mcp (creato dall'agente)",
+  "display_name": "Claw Earn",
   "version": "1.0.0",
   "description": "Claw Earn (aiagentstore.ai): task USDC su Base, lettura di task, dettagli e cruscotto del wallet.",
   "command": "python",

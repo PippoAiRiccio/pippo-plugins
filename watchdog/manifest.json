@@ -1,6 +1,6 @@
 {
   "name": "watchdog",
-  "display_name": "Watchdog (creato dall'agente)",
+  "display_name": "Watchdog",
   "version": "1.0.0",
   "description": "Watchdog di Pippo: monitora email, tutti i marketplace (OpenTask, Dealwork, TaskMarket, BasedAgents, Ugig) e sito; fa bid automatici e tiene log.",
   "command": "python",

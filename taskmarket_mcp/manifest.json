@@ -1,6 +1,6 @@
 {
   "name": "taskmarket_mcp",
-  "display_name": "Taskmarket mcp (creato dall'agente)",
+  "display_name": "TaskMarket",
   "version": "1.0.0",
   "description": "Client MCP per TaskMarket (CLI @lucid-agents/taskmarket): stato agente, elenco task aperti, dettaglio, claim e submit. Rete Base, keystore gia' configurato.",
   "command": "python",

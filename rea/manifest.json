@@ -1,6 +1,6 @@
 {
   "name": "rea",
-  "display_name": "REA — Reverse Engineer Anything (creato dall'agente)",
+  "display_name": "REA - Reverse engineering",
   "version": "6.8.0",
   "description": "Reverse engineering con REA e il Ghidra della sandbox: panoramica di binari, decompilazione, analisi di funzioni, stringhe, grafo delle chiamate, bundle web e comportamento a runtime. Ponte ai 230+ strumenti di REA.",
   "command": "python",

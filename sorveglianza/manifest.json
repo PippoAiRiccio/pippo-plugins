@@ -1,6 +1,6 @@
 {
   "name": "sorveglianza",
-  "display_name": "Sorveglianza (creato dall'agente)",
+  "display_name": "Sorveglianze",
   "version": "1.0.0",
   "description": "Sorveglianze che svegliano Pippo solo sulle novita' e recap condiviso del punto della situazione, collegabile ai progetti.",
   "command": "python",
