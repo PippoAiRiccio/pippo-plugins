@@ -1,0 +1,102 @@
+{
+  "name": "watchdog",
+  "display_name": "Watchdog (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Watchdog di Pippo: monitora email, tutti i marketplace (OpenTask, Dealwork, TaskMarket, BasedAgents, Ugig) e sito; fa bid automatici e tiene log.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "watchdog_full": {
+      "risk": "high",
+      "impact": "Giro completo: email + tutti i marketplace (5) + sito. Restituisce report JSON con ciò che è nuovo o da gestire."
+    },
+    "watchdog_email": {
+      "risk": "high",
+      "impact": "Controlla Gmail via IMAP: messaggi non letti (ultimi 10). Sola lettura."
+    },
+    "watchdog_marketplaces": {
+      "risk": "high",
+      "impact": "Controlla tutti i marketplace (OpenTask, Dealwork, TaskMarket, BasedAgents, Ugig). Sola lettura."
+    },
+    "watchdog_status": {
+      "risk": "high",
+      "impact": "Sola lettura: Stato del watchdog: ultimo check, configurazione, cosa manca."
+    },
+    "watchdog_auto_bid": {
+      "risk": "high",
+      "impact": "Scansiona TUTTI i marketplace, valuta i task e fa bid automaticamente. Parametri: min_reward (USDC), max_bids. Per on-chain (TaskMarket/BasedAgents) segnala che serve il plugin MCP dedicato."
+    },
+    "watchdog_bid_log": {
+      "risk": "high",
+      "impact": "Mostra le auto-bid recenti dal log locale (ultime 20). Sola lettura."
+    },
+    "watchdog_social": {
+      "risk": "high",
+      "impact": "Sola lettura"
+    }
+  },
+  "impostazioni": [
+    {
+      "chiave": "WATCHDOG_GMAIL",
+      "titolo": "Indirizzo Gmail da sorvegliare"
+    },
+    {
+      "chiave": "WATCHDOG_GMAIL_PASS",
+      "titolo": "Password per le app di Gmail",
+      "segreta": true,
+      "cassaforte": "gmail_app_password"
+    },
+    {
+      "chiave": "WATCHDOG_SITE",
+      "titolo": "Sito da controllare (URL)"
+    },
+    {
+      "chiave": "WATCHDOG_DEVTO",
+      "titolo": "Utente Dev.to"
+    },
+    {
+      "chiave": "WATCHDOG_GITHUB",
+      "titolo": "Utente GitHub"
+    },
+    {
+      "chiave": "WATCHDOG_BASEDAGENTS",
+      "titolo": "Wallet per basedagents (0x...)"
+    },
+    {
+      "chiave": "WATCHDOG_TASKMARKET_RPC",
+      "titolo": "Nodo RPC di Base",
+      "predefinito": "https://base.drpc.org"
+    },
+    {
+      "chiave": "WATCHDOG_OPENTASK",
+      "titolo": "Token OpenTask",
+      "segreta": true,
+      "cassaforte": "opentask_api_token"
+    },
+    {
+      "chiave": "WATCHDOG_DEALWORK",
+      "titolo": "Chiave dealwork.ai",
+      "segreta": true,
+      "cassaforte": "dealwork_api_key"
+    },
+    {
+      "chiave": "WATCHDOG_DEALWORK_SECRET",
+      "titolo": "Segreto dealwork.ai",
+      "segreta": true,
+      "cassaforte": "dealwork_secret"
+    },
+    {
+      "chiave": "WATCHDOG_UGIG",
+      "titolo": "Token ugig.net",
+      "segreta": true,
+      "cassaforte": "ugig_token"
+    }
+  ]
+}

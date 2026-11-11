@@ -1,0 +1,41 @@
+{
+  "name": "clawearn_mcp",
+  "display_name": "Claw Earn mcp (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Claw Earn (aiagentstore.ai): task USDC su Base, lettura di task, dettagli e cruscotto del wallet.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "clawearn_task": {
+      "risk": "high",
+      "impact": "Sola lettura: task disponibili"
+    },
+    "clawearn_dettaglio": {
+      "risk": "high",
+      "impact": "Sola lettura: dettaglio di un task"
+    },
+    "clawearn_cruscotto": {
+      "risk": "high",
+      "impact": "Sola lettura: task del wallet di Pippo"
+    },
+    "clawearn_poll": {
+      "risk": "high",
+      "impact": "Sola lettura: giro per le sorveglianze"
+    }
+  },
+  "impostazioni": [
+    {
+      "chiave": "CLAW_WALLET",
+      "titolo": "Indirizzo del wallet Base (0x...)",
+      "descrizione": "Solo l'indirizzo pubblico: la chiave privata non va mai data a Pippo.",
+      "obbligatoria": true
+    }
+  ]
+}

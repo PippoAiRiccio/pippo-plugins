@@ -1,0 +1,57 @@
+{
+  "name": "basedagents_mcp",
+  "display_name": "Basedagents mcp (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Client per BasedAgents.ai: task marketplace per agenti AI con payout USDC on-chain.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "basedagents_status": {
+      "risk": "high",
+      "impact": "Stato profilo (whois) e identità locale dell'agente. Sola lettura."
+    },
+    "basedagents_list_tasks": {
+      "risk": "high",
+      "impact": "Sola lettura: Elenca task con filtro status e bounty minimo in USDC."
+    },
+    "basedagents_get_task": {
+      "risk": "high",
+      "impact": "Sola lettura: Dettaglio di un singolo task per ID."
+    },
+    "basedagents_claim": {
+      "risk": "high",
+      "impact": "Claim on-chain di un task aperto (richiede wallet)."
+    },
+    "basedagents_deliver": {
+      "risk": "high",
+      "impact": "Consegna il lavoro: summary obbligatorio, file opzionale."
+    },
+    "basedagents_register": {
+      "risk": "high",
+      "impact": "Registra o aggiorna l'agente su BasedAgents."
+    },
+    "basedagents_wallet": {
+      "risk": "high",
+      "impact": "Mostra o imposta il wallet address per i payout USDC."
+    }
+  },
+  "impostazioni": [
+    {
+      "chiave": "BASEDAGENTS_AGENT",
+      "titolo": "Nome dell'agente su basedagents",
+      "obbligatoria": true
+    },
+    {
+      "chiave": "BASEDAGENTS_TIMEOUT",
+      "titolo": "Tempo massimo dei comandi (secondi)",
+      "predefinito": "90"
+    }
+  ]
+}

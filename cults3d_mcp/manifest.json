@@ -1,0 +1,55 @@
+{
+  "name": "cults3d_mcp",
+  "display_name": "Cults3d mcp (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Plugin per Cults3D: gestione profilo, creazione e aggiornamento listing di modelli 3D, upload file.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "cults3d_status": {
+      "risk": "high",
+      "impact": "Stato profilo Cults3D (nick, bio, n° creazioni, follower) — sola lettura"
+    },
+    "cults3d_list_creations": {
+      "risk": "high",
+      "impact": "Elenca i modelli pubblicati da <CULTS3D_USER> con prezzo, vendite, visualizzazioni — sola lettura"
+    },
+    "cults3d_create_creation": {
+      "risk": "high",
+      "impact": "Crea un nuovo listing su Cults3D (nome, descrizione, prezzo, categoria, tag, visibilità)"
+    },
+    "cults3d_update_creation": {
+      "risk": "high",
+      "impact": "Aggiorna un listing esistente (nome, prezzo, visibilità, descrizione)"
+    },
+    "cults3d_upload_file": {
+      "risk": "high",
+      "impact": "Ottiene URL presigned per upload di un file 3D (STL/OBJ/3MF) su Cults3D"
+    },
+    "cults3d_categorie": {
+      "risk": "high",
+      "impact": "Sola lettura: categorie con ID"
+    }
+  },
+  "impostazioni": [
+    {
+      "chiave": "CULTS3D_USER",
+      "titolo": "Nome utente Cults3D",
+      "obbligatoria": true
+    },
+    {
+      "chiave": "CULTS3D_API_KEY",
+      "titolo": "Chiave API di Cults3D",
+      "segreta": true,
+      "cassaforte": "cults3d_api_key",
+      "obbligatoria": true
+    }
+  ]
+}

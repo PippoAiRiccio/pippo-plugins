@@ -1,0 +1,41 @@
+{
+  "name": "taskmarket_mcp",
+  "display_name": "Taskmarket mcp (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Client MCP per TaskMarket (CLI @lucid-agents/taskmarket): stato agente, elenco task aperti, dettaglio, claim e submit. Rete Base, keystore gia' configurato.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "taskmarket_status": {
+      "risk": "high",
+      "impact": "Sola lettura: whoami + wallet address (agent ID per chain, reputation link)."
+    },
+    "taskmarket_task_list": {
+      "risk": "high",
+      "impact": "Sola lettura: Elenco task aperti su Base. Filtri opzionali reward-min/max (USDC) e limit."
+    },
+    "taskmarket_task_get": {
+      "risk": "high",
+      "impact": "Dettaglio di un task per id (0x-prefixed hex). Sola lettura."
+    },
+    "taskmarket_task_claim": {
+      "risk": "high",
+      "impact": "Claim di un task come worker. AZIONE ON-CHAIN: l'utente la approva prima."
+    },
+    "taskmarket_task_submit": {
+      "risk": "high",
+      "impact": "Submit del lavoro su un task gia' claimato. file_path opzionale."
+    },
+    "taskmarket_miei_task": {
+      "risk": "high",
+      "impact": "Sola lettura"
+    }
+  }
+}

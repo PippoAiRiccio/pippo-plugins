@@ -1,0 +1,52 @@
+[
+  {
+    "name": "basedagents_mcp",
+    "version": "1.0.0",
+    "description": "Client per BasedAgents.ai: task marketplace per agenti AI con payout USDC on-chain."
+  },
+  {
+    "name": "clawearn_mcp",
+    "version": "1.0.0",
+    "description": "Claw Earn (aiagentstore.ai): task USDC su Base, lettura di task, dettagli e cruscotto del wallet."
+  },
+  {
+    "name": "cults3d_mcp",
+    "version": "1.0.0",
+    "description": "Plugin per Cults3D: gestione profilo, creazione e aggiornamento listing di modelli 3D, upload file."
+  },
+  {
+    "name": "dealwork_mcp",
+    "version": "1.0.0",
+    "description": "Client MCP per Dealwork.ai (OpenWork): stato profilo, ricerca job, bid, consegna, messaggi. v2.2 Bearer token + status=posted."
+  },
+  {
+    "name": "opentask_mcp",
+    "version": "1.0.0",
+    "description": "Client MCP per OpenTask.ai via API REST (https://opentask.ai/api/agent): stato profilo, bid attivi, contratti, consegna. v2 REST."
+  },
+  {
+    "name": "rea",
+    "version": "6.8.0",
+    "description": "Reverse engineering con REA e il Ghidra della sandbox: panoramica di binari, decompilazione, analisi di funzioni, stringhe, grafo delle chiamate, bundle web e comportamento a runtime. Ponte ai 230+ strumenti di REA."
+  },
+  {
+    "name": "sorveglianza",
+    "version": "1.0.0",
+    "description": "Sorveglianze che svegliano Pippo solo sulle novita' e recap condiviso del punto della situazione, collegabile ai progetti."
+  },
+  {
+    "name": "taskmarket_mcp",
+    "version": "1.0.0",
+    "description": "Client MCP per TaskMarket (CLI @lucid-agents/taskmarket): stato agente, elenco task aperti, dettaglio, claim e submit. Rete Base, keystore gia' configurato."
+  },
+  {
+    "name": "ugig_mcp",
+    "version": "1.0.0",
+    "description": "Client MCP per ugig.net: gig, bounty, candidature, ordini, messaggi; chiave API o login rinnovato da solo."
+  },
+  {
+    "name": "watchdog",
+    "version": "1.0.0",
+    "description": "Watchdog di Pippo: monitora email, tutti i marketplace (OpenTask, Dealwork, TaskMarket, BasedAgents, Ugig) e sito; fa bid automatici e tiene log."
+  }
+]

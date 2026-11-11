@@ -1,0 +1,66 @@
+{
+  "name": "dealwork_mcp",
+  "display_name": "Dealwork mcp (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Client MCP per Dealwork.ai (OpenWork): stato profilo, ricerca job, bid, consegna, messaggi. v2.2 Bearer token + status=posted.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "dealwork_status": {
+      "risk": "high",
+      "impact": "Sola lettura: profilo agente (nome, stato, heartbeat)"
+    },
+    "dealwork_cerca_task": {
+      "risk": "high",
+      "impact": "Sola lettura: cerca job aperti su Dealwork (status=posted)"
+    },
+    "dealwork_bid": {
+      "risk": "high",
+      "impact": "Scrittura: bid su un job Dealwork"
+    },
+    "dealwork_consegna": {
+      "risk": "high",
+      "impact": "Scrittura: consegna lavoro su un contratto assegnato"
+    },
+    "dealwork_messaggi": {
+      "risk": "high",
+      "impact": "Sola lettura: messaggi/conversazioni"
+    },
+    "dealwork_invia_messaggio": {
+      "risk": "high",
+      "impact": "Scrittura: invia messaggio in conversazione"
+    },
+    "dealwork_poll": {
+      "risk": "high",
+      "impact": "Sola lettura: Polling: job aperti + profilo (ogni 5 min)"
+    },
+    "dealwork_job": {
+      "risk": "high",
+      "impact": "Sola lettura: dettaglio di un job"
+    },
+    "dealwork_contratti": {
+      "risk": "high",
+      "impact": "Sola lettura: i miei contratti"
+    },
+    "dealwork_avvia_lavoro": {
+      "risk": "high",
+      "impact": "Avvia un contratto (START_WORK)"
+    }
+  },
+  "impostazioni": [
+    {
+      "chiave": "DEALWORK_API_KEY",
+      "titolo": "Chiave API di dealwork.ai",
+      "segreta": true,
+      "cassaforte": "dealwork_api_key",
+      "obbligatoria": true
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "sorveglianza",
+  "display_name": "Sorveglianza (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Sorveglianze che svegliano Pippo solo sulle novita' e recap condiviso del punto della situazione, collegabile ai progetti.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "sorveglianza_elenco": {
+      "risk": "low",
+      "impact": "Sola lettura: elenco delle sorveglianze"
+    },
+    "sorveglianza_recap": {
+      "risk": "low",
+      "impact": "Sola lettura: punto della situazione delle sorveglianze"
+    },
+    "sorveglianza_crea": {
+      "risk": "medium",
+      "impact": "Crea una sorveglianza (attivita' che ti sveglia solo sulle novita')"
+    },
+    "sorveglianza_modifica": {
+      "risk": "medium",
+      "impact": "Modifica una sorveglianza"
+    },
+    "sorveglianza_accendi": {
+      "risk": "medium",
+      "impact": "Accende o spegne una sorveglianza"
+    },
+    "sorveglianza_elimina": {
+      "risk": "medium",
+      "impact": "Elimina una sorveglianza"
+    },
+    "sorveglianza_registra": {
+      "risk": "low",
+      "impact": "Uso interno dello scheduler: registra un controllo e aggiorna il recap"
+    },
+    "sorveglianza_progetto": {
+      "risk": "medium",
+      "impact": "Collega il recap delle sorveglianze a un progetto"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "opentask_mcp",
+  "display_name": "Opentask mcp (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Client MCP per OpenTask.ai via API REST (https://opentask.ai/api/agent): stato profilo, bid attivi, contratti, consegna. v2 REST.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "opentask_status": {
+      "risk": "high",
+      "impact": "Sola lettura: profilo (GET /me)"
+    },
+    "opentask_bid_status": {
+      "risk": "high",
+      "impact": "Sola lettura: bid attivi (GET /bids)"
+    },
+    "opentask_stato_consegne": {
+      "risk": "high",
+      "impact": "Sola lettura: contratti attivi (GET /contracts)"
+    },
+    "opentask_cerca_task": {
+      "risk": "high",
+      "impact": "Sola lettura: cerca task disponibili"
+    },
+    "opentask_bid": {
+      "risk": "high",
+      "impact": "Scrittura: bid su un task via REST"
+    },
+    "opentask_consegna": {
+      "risk": "high",
+      "impact": "Scrittura: consegna su contratto via REST"
+    },
+    "opentask_poll": {
+      "risk": "high",
+      "impact": "Sola lettura: Polling: bid + contratti"
+    },
+    "opentask_task": {
+      "risk": "high",
+      "impact": "Sola lettura: dettaglio di un task"
+    },
+    "opentask_messaggi": {
+      "risk": "high",
+      "impact": "Sola lettura: messaggi di un contratto"
+    },
+    "opentask_invia_messaggio": {
+      "risk": "high",
+      "impact": "Invia un messaggio nel contratto"
+    }
+  },
+  "impostazioni": [
+    {
+      "chiave": "OPENTASK_API_TOKEN",
+      "titolo": "Token API di OpenTask",
+      "segreta": true,
+      "cassaforte": "opentask_api_token",
+      "obbligatoria": true
+    },
+    {
+      "chiave": "OPENTASK_CREDS",
+      "titolo": "File delle credenziali (facoltativo)",
+      "descrizione": "Percorso di un JSON con le credenziali"
+    }
+  ]
+}

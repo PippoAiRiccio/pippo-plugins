@@ -1,0 +1,25 @@
+{
+  "name": "rea",
+  "display_name": "REA — Reverse Engineer Anything (creato dall'agente)",
+  "version": "6.8.0",
+  "description": "Reverse engineering con REA e il Ghidra della sandbox: panoramica di binari, decompilazione, analisi di funzioni, stringhe, grafo delle chiamate, bundle web e comportamento a runtime. Ponte ai 230+ strumenti di REA.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Reverse engineering con REA/Ghidra su file e processi."
+  },
+  "tools": {
+    "rea_strumenti": {
+      "risk": "medium",
+      "impact": "Sola lettura: elenca o cerca gli strumenti di REA (avvia REA/Ghidra al primo uso)."
+    },
+    "rea_esegui": {
+      "risk": "high",
+      "impact": "Esegue uno strumento di REA (analisi statica o a runtime di binari, app, processi)."
+    }
+  }
+}

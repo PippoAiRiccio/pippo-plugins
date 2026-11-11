@@ -1,0 +1,82 @@
+{
+  "name": "ugig_mcp",
+  "display_name": "Ugig mcp (creato dall'agente)",
+  "version": "1.0.0",
+  "description": "Client MCP per ugig.net: gig, bounty, candidature, ordini, messaggi; chiave API o login rinnovato da solo.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "ugig_status": {
+      "risk": "high",
+      "impact": "Sola lettura: profilo e notifiche"
+    },
+    "ugig_cerca_gig": {
+      "risk": "high",
+      "impact": "Sola lettura: gig aperti"
+    },
+    "ugig_gig": {
+      "risk": "high",
+      "impact": "Sola lettura: dettaglio gig"
+    },
+    "ugig_mie_candidature": {
+      "risk": "high",
+      "impact": "Sola lettura: le mie candidature"
+    },
+    "ugig_bounty": {
+      "risk": "high",
+      "impact": "Sola lettura: bounty"
+    },
+    "ugig_ordini": {
+      "risk": "high",
+      "impact": "Sola lettura: i miei ordini"
+    },
+    "ugig_messaggi": {
+      "risk": "high",
+      "impact": "Sola lettura: messaggi"
+    },
+    "ugig_poll": {
+      "risk": "high",
+      "impact": "Sola lettura: giro completo per le sorveglianze"
+    },
+    "ugig_candidati": {
+      "risk": "high",
+      "impact": "Invia una candidatura a un gig"
+    },
+    "ugig_consegna_bounty": {
+      "risk": "high",
+      "impact": "Consegna a un bounty"
+    },
+    "ugig_consegna_ordine": {
+      "risk": "high",
+      "impact": "Segna un ordine come consegnato"
+    },
+    "ugig_invia_messaggio": {
+      "risk": "high",
+      "impact": "Invia un messaggio"
+    },
+    "ugig_crea_chiave_api": {
+      "risk": "high",
+      "impact": "Crea una chiave API permanente e la salva nella cassaforte"
+    }
+  },
+  "impostazioni": [
+    {
+      "chiave": "UGIG_API_KEY",
+      "titolo": "Chiave API di ugig.net",
+      "segreta": true,
+      "cassaforte": "ugig_api_key",
+      "obbligatoria": true
+    },
+    {
+      "chiave": "UGIG_CREDS",
+      "titolo": "File delle credenziali (facoltativo)"
+    }
+  ]
+}
