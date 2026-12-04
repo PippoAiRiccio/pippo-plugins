@@ -41,6 +41,21 @@ esempi di richieste e problemi comuni.
 
 Per **aggiornare** premi *Aggiorna*, per **togliere** un plugin *Disinstalla* (finisce nel cestino di `plugins_extra`).
 
+## Abilità (skills)
+
+Le abilità sono cartelle con un `SKILL.md` (istruzioni per Pippo) e, se servono, script, modelli e riferimenti: si
+attivano in una chat dal pulsante **Abilità** o con `/<nome>`.
+
+| Abilità | Versione | Cosa fa | Da caricare |
+|---|---|---|---|
+| [Geometra](skills/geometra/SKILL.md) | 2.2 | Assistente tecnico-professionale da Geometra italiano esperto in edilizia, urbanistica (D.P.R. 380/2001, Salva Casa), catasto (DOCFA, PREGEO), direzione lavori, sicurezza cantieri (D.Lgs. 81/2008), estimo e computi metrici estimativi per ACCA PriMus usando il Prezzario Campania 2026, la matrice .xpwe in assets/ e i computi modello dello studio in references/ (facoltativi). | [`geometra.zip`](skills/geometra.zip) |
+
+1. Scarica lo `.zip` dell'abilità (colonna *Da caricare*, poi *Download raw*).
+2. In Pippo apri **Impostazioni > Abilità** e caricalo: finisce in `data/abilita/<nome>`.
+3. Se l'abilità vuole file tuoi che il repository non contiene (ad esempio il listino prezzi della tua regione per
+   *Geometra*), in **Impostazioni > Abilità** è *da completare*: aggiungili con **Aggiungi file** sotto di lei. I
+   `LEGGIMI.md` delle sue cartelle spiegano dove trovarli.
+
 ## Configurazione e sicurezza
 
 - **Nessun plugin contiene account, wallet o chiavi di qualcuno.** Ogni plugin dichiara nel `manifest.json` le

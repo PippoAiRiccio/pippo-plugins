@@ -1,0 +1,71 @@
+# lavoro come lo scrive un utente => capitoli giusti del listino Campania 2026 (prefissi, alternative con |)
+# scavi, fondazioni, strutture
+scavo di sbancamento con mezzi meccanici => CAM26_E01.010|CAM26_E01.000|CAM26_R02.000
+scavo a sezione obbligata per le fondazioni => CAM26_E01.015|CAM26_E01.020
+rinterro dello scavo => CAM26_E01.040|CAM26_A01.040
+calcestruzzo per fondazioni => CAM26_E03.010
+casseforme per travi e pilastri => CAM26_E03.030
+ferro per cemento armato B450C => CAM26_E03.040
+solaio in latero cemento => CAM26_E04
+vespaio aerato con igloo => CAM26_E07.030
+travi in acciaio HEA => CAM26_E19.010
+# murature, tramezzi, intonaci, finiture
+muratura in blocchi di tufo => CAM26_E08.010
+tramezzo in mattoni forati da 8 cm => CAM26_E08.020
+parete divisoria in cartongesso => CAM26_E22.010
+controsoffitto in cartongesso => CAM26_E17
+intonaco civile per interni => CAM26_E16
+rasatura delle pareti => CAM26_E21.010|CAM26_R03.060
+tinteggiatura interna con pittura lavabile => CAM26_E21.020
+pittura ai silossani per la facciata => CAM26_E21.020|CAM26_E21.030
+cappotto termico in EPS da 10 cm => CAM26_E10.040
+isolamento del sottotetto con lana di roccia => CAM26_E10
+impermeabilizzazione del terrazzo con guaina bituminosa => CAM26_E12
+# coperture
+rifacimento del manto di copertura in tegole => CAM26_E11.020
+rimozione del manto di copertura in tegole => CAM26_R02.090
+grondaie in lamiera di rame => CAM26_E11.040
+pluviali in pvc => CAM26_E11.040
+# demolizioni e rimozioni
+demolizione di tramezzi => CAM26_R02.020|CAM26_A02.000
+spicconatura dell'intonaco => CAM26_R02.040
+rimozione dei sanitari => CAM26_R02.050
+rimozione delle finestre vecchie => CAM26_R02.025
+rimozione della ringhiera in ferro => CAM26_R02.025|CAM26_R02.035
+demolizione del controsoffitto => CAM26_R02.080
+trasporto a discarica dei calcinacci => CAM26_T01.020
+# pavimenti e rivestimenti
+pavimento in parquet => CAM26_E13.010
+pavimento in cotto => CAM26_E13.050|CAM26_E13.140|CAM26_E13.130
+pavimento in gres porcellanato 60x60 => CAM26_E13.030|CAM26_E13.100
+battiscopa in legno => CAM26_E15.080
+soglie e davanzali in marmo => CAM26_E14.010
+rivestimento della cucina in piastrelle => CAM26_E15.010|CAM26_E15.020
+massetto alleggerito => CAM26_E07.010.090|CAM26_E07.005.030|CAM26_E07.020
+# infissi e opere in ferro
+finestre in pvc con vetrocamera => CAM26_E18.090
+porte interne in legno tamburate => CAM26_E18.020|CAM26_E18.078
+portoncino blindato d'ingresso => CAM26_E18.010|CAM26_E18.050
+tapparelle avvolgibili in pvc => CAM26_E18.015
+ringhiera del balcone in ferro => CAM26_E19.010
+# impianti
+vaso wc in vetrochina => CAM26_I01.020|CAM26_I01.030
+lavabo a colonna => CAM26_I01.020
+piatto doccia in ceramica => CAM26_I01.020
+colonna di scarico in pvc => CAM26_I03.010
+punto luce con interruttore => CAM26_L01.010
+punto presa 16 A => CAM26_L01.010
+quadro elettrico con interruttore differenziale => CAM26_L01.030|CAM26_L01.060|CAM26_L02.060|CAM26_L02.020
+impianto di messa a terra => CAM26_L05|CAM26_U04.030
+videocitofono => CAM26_L07
+caldaia a condensazione => CAM26_M02.020|CAM26_M01
+radiatori in alluminio => CAM26_M07.010
+condizionatore split => CAM26_M12
+pannelli fotovoltaici => CAM26_L20.010
+# esterni, fognature, cantiere
+fognatura con tubi in pvc => CAM26_U02|CAM26_I03.010
+pozzetto prefabbricato in calcestruzzo => CAM26_U04.020
+pavimentazione esterna in autobloccanti => CAM26_U05.070
+cordoli in calcestruzzo => CAM26_U05.080
+recinzione di cantiere => CAM26_P01.010
+ponteggio metallico => CAM26_P01|CAM26_P03
