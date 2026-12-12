@@ -1,0 +1,62 @@
+{
+  "name": "godot",
+  "display_name": "Godot",
+  "version": "1.0.0",
+  "description": "Crea, esegue, importa ed esporta progetti Godot 4.x da riga di comando (headless), salva lo screenshot di una scena per guardarla e apre l'editor grafico per l'utente che vuole seguire il lavoro o lavorare insieme.",
+  "command": "python",
+  "args": [
+    "server.py"
+  ],
+  "agent_made": true,
+  "default_tool_policy": {
+    "risk": "high",
+    "impact": "Strumento creato dall'agente."
+  },
+  "tools": {
+    "godot_version": {
+      "risk": "high",
+      "impact": "Restituisce la versione di Godot e il percorso dell'eseguibile (usa --headless --version)."
+    },
+    "godot_crea_progetto": {
+      "risk": "high",
+      "impact": "Crea un nuovo progetto Godot 4.x con project.godot valido; sceglie renderer (forward_plus, gl_compatibility, mobile) e template."
+    },
+    "godot_crea_script": {
+      "risk": "high",
+      "impact": "Scrive un file .gd dentro il progetto, creando le cartelle mancanti; rifiuta path traversal."
+    },
+    "godot_crea_scena": {
+      "risk": "high",
+      "impact": "Scrive un file .tscn testuale Godot 4 con i nodi indicati (nome, tipo, proprieta' facoltative)."
+    },
+    "godot_esegui_script": {
+      "risk": "high",
+      "impact": "Esegue uno script GDScript in headless e restituisce stdout, stderr e codice di uscita."
+    },
+    "godot_lancia_gioco": {
+      "risk": "high",
+      "impact": "Avvia il progetto Godot in headless o in finestra; opzionalmente in background (restituisce il PID)."
+    },
+    "godot_esporta": {
+      "risk": "high",
+      "impact": "Esporta il progetto per la piattaforma indicata; controlla che i template di esportazione siano installati."
+    },
+    "godot_info_progetto": {
+      "risk": "high",
+      "impact": "Legge project.godot e restituisce nome, versione, renderer, scene .tscn e script .gd del progetto."
+    },
+    "godot_importa": {
+      "risk": "medium",
+      "impact": "Importa le risorse del progetto in .godot/ (--headless --import): scrive solo la cache di Godot del progetto."
+    },
+    "godot_screenshot": {
+      "risk": "medium",
+      "sola_lettura": false,
+      "impact": "Apre per un attimo una scena in finestra e ne salva un PNG (di serie in .pippo/screenshot del progetto)."
+    },
+    "godot_apri_editor": {
+      "risk": "medium",
+      "impact": "Apre l'editor grafico di Godot sul progetto per l'utente (resta aperto, non lo chiude il plugin)."
+    }
+  }
+}

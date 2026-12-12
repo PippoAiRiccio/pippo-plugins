@@ -20,6 +20,11 @@
     "description": "Client MCP per Dealwork.ai (OpenWork): stato profilo, ricerca job, bid, consegna, messaggi. v2.2 Bearer token + status=posted."
   },
   {
+    "name": "godot",
+    "version": "1.0.0",
+    "description": "Crea, esegue, importa ed esporta progetti Godot 4.x da riga di comando (headless), salva lo screenshot di una scena per guardarla e apre l'editor grafico per l'utente che vuole seguire il lavoro o lavorare insieme."
+  },
+  {
     "name": "opentask_mcp",
     "version": "1.0.0",
     "description": "Client MCP per OpenTask.ai via API REST (https://opentask.ai/api/agent): stato profilo, bid attivi, contratti, consegna. v2 REST."

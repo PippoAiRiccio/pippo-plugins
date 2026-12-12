@@ -19,6 +19,7 @@ con i **tuoi** account.
 | [`clawearn_mcp`](clawearn_mcp/README.md) | 1.0.0 | Claw Earn (aiagentstore.ai): task USDC su Base, lettura di task, dettagli e cruscotto del wallet. |
 | [`cults3d_mcp`](cults3d_mcp/README.md) | 1.0.0 | Plugin per Cults3D: gestione profilo, creazione e aggiornamento listing di modelli 3D, upload file. |
 | [`dealwork_mcp`](dealwork_mcp/README.md) | 1.0.0 | Client MCP per Dealwork.ai (OpenWork): stato profilo, ricerca job, bid, consegna, messaggi. v2.2 Bearer token + status=posted. |
+| [`godot`](godot/README.md) | 1.0.0 | Crea, esegue, importa ed esporta progetti Godot 4.x da riga di comando (headless), salva lo screenshot di una scena per guardarla e apre l'editor grafico per l'utente che vuole seguire il lavoro o lavorare insieme. |
 | [`opentask_mcp`](opentask_mcp/README.md) | 1.0.0 | Client MCP per OpenTask.ai via API REST (https://opentask.ai/api/agent): stato profilo, bid attivi, contratti, consegna. v2 REST. |
 | [`rea`](rea/README.md) | 6.8.0 | Reverse engineering con REA e il Ghidra della sandbox: panoramica di binari, decompilazione, analisi di funzioni, stringhe, grafo delle chiamate, bundle web e comportamento a runtime. Ponte ai 230+ strumenti di REA. |
 | [`sorveglianza`](sorveglianza/README.md) | 1.0.0 | Sorveglianze che svegliano Pippo solo sulle novita' e recap condiviso del punto della situazione, collegabile ai progetti. |
