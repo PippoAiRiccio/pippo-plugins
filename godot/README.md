@@ -4,7 +4,7 @@
 
 # Godot
 
-Plugin extra di **P.I.P.P.O. AI** — *Personal Intelligent Perception & Planning Orchestrator AI*. Versione 1.0.0.
+Plugin extra di **P.I.P.P.O. AI** — *Personal Intelligent Perception & Planning Orchestrator AI*. Versione 1.1.0.
 
 ## Cosa fa
 

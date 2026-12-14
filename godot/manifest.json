@@ -1,7 +1,7 @@
 {
   "name": "godot",
   "display_name": "Godot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Crea, esegue, importa ed esporta progetti Godot 4.x da riga di comando (headless), salva lo screenshot di una scena per guardarla e apre l'editor grafico per l'utente che vuole seguire il lavoro o lavorare insieme.",
   "command": "python",
   "args": [
@@ -57,6 +57,21 @@
     "godot_apri_editor": {
       "risk": "medium",
       "impact": "Apre l'editor grafico di Godot sul progetto per l'utente (resta aperto, non lo chiude il plugin)."
+    }
+  },
+  "esecutore": {
+    "id": "godot",
+    "titolo": "Godot",
+    "descrizione": "writes, runs and tests Godot 4 games: GDScript, .tscn scenes, asset import, headless tests and screenshots of scenes (plugin godot)",
+    "plugin": [
+      "filesystem",
+      "terminale"
+    ],
+    "metodo": "Godot 4 game projects (GDScript, .tscn scenes, assets): read the project's own rules first (PIPPO.md or README in the project root) and follow them. Write and edit .gd/.tscn with filesystem (edit_file for changes, res:// paths, never invented uid://). After changing logic run the headless tests with godot.godot_esegui_script and read stderr (SCRIPT ERROR / Parse Error give file and line); after adding assets run godot.godot_importa. To SEE a scene: godot.godot_screenshot, then filesystem.guarda_immagine on the PNG, before saying anything about layout, art or text. Report the exact test output and the PNG paths in VERIFICA.",
+    "avatar": {
+      "nome": "Pixel",
+      "mestiere": "giochi Godot 4",
+      "colore": "#B79CF2"
     }
   }
 }

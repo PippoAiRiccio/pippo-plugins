@@ -21,7 +21,7 @@
   },
   {
     "name": "godot",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Crea, esegue, importa ed esporta progetti Godot 4.x da riga di comando (headless), salva lo screenshot di una scena per guardarla e apre l'editor grafico per l'utente che vuole seguire il lavoro o lavorare insieme."
   },
   {
