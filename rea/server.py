@@ -25,10 +25,17 @@ from typing import Any
 from plugin_sdk import ToolError, create_server
 
 ROOT = Path(__file__).resolve().parents[2]
-REA_DIR = ROOT / "local_workspace" / "strumenti" / "rea"
-GHIDRA_DIR = ROOT / "local_workspace" / "strumenti" / "ghidra_12.2_PUBLIC"
-LAUNCHER = REA_DIR / "scripts" / "plugin-mcp-launcher.mjs"
-REA_VERSION = "6.8.0"
+# 19/12: chi li ha altrove lo scrive in Impostazioni > Plugin > REA
+REA_DIR = Path(os.environ.get("REA_DIR") or ROOT / "local_workspace" / "strumenti" / "rea")
+GHIDRA_DIR = Path(os.environ.get("REA_GHIDRA_DIR") or ROOT / "local_workspace" / "strumenti" / "ghidra_12.2_PUBLIC")
+
+
+def _package() -> Path:
+    """Il pacchetto di REA: la cartella stessa, o quella dove l'ha messo `npm install rea-agents`."""
+    installed = REA_DIR / "node_modules" / "rea-agents"
+    return installed if (installed / "package.json").is_file() else REA_DIR
+
+
 STARTUP_TIMEOUT = 240          # il primo avvio carica Ghidra
 CALL_TIMEOUT = 600             # un'analisi puo' essere lunga
 MAX_OUTPUT = 40000
@@ -60,11 +67,17 @@ class _Bridge:
         node = shutil.which("node")
         if not node:
             raise ToolError("Node.js non trovato: serve per avviare REA.")
-        if not LAUNCHER.is_file():
-            raise ToolError(f"REA non trovato in {REA_DIR} (manca {LAUNCHER.name}).")
+        package = _package()
+        launcher = package / "scripts" / "plugin-mcp-launcher.mjs"
+        if not launcher.is_file():
+            raise ToolError(f"REA non trovato in {REA_DIR}. Lo installa l'utente: in quella cartella "
+                            "`npm install rea-agents --ignore-scripts` (circa 210 MB, github.com/morluto/rea), oppure scrive "
+                            "la cartella giusta in Impostazioni > Plugin > REA. Intanto procedi senza REA: formato del file, "
+                            "stringhe, strumenti per .NET, Java, Electron.")
+        version = str(json.loads((package / "package.json").read_text(encoding="utf-8")).get("version") or "")
         env = {**os.environ, "GHIDRA_INSTALL_DIR": str(GHIDRA_DIR),
                "REA_GHIDRA_STARTUP_TIMEOUT_MS": str(STARTUP_TIMEOUT * 1000), "REA_LOG_LEVEL": "warn"}
-        params = StdioServerParameters(command=node, args=[str(LAUNCHER), REA_VERSION], cwd=str(REA_DIR), env=env)
+        params = StdioServerParameters(command=node, args=[str(launcher), version], cwd=str(package), env=env)
         self._ctx = stdio_client(params)
         read, write = await self._ctx.__aenter__()
         self._session = ClientSession(read, write)
@@ -125,6 +138,9 @@ def rea_strumenti(cerca: str = "", dettagli: bool = False) -> str:
     rows = []
     matches = [t for t in _bridge.tools()
                if not needle or needle in t.name.lower() or needle in (t.description or "").lower()]
+    exact = [t for t in matches if t.name.lower() == needle.replace(" ", "_")]
+    if exact:  # il nome esatto: solo lui, con i suoi argomenti ("open_binary" compare in altre 80 descrizioni)
+        matches = exact
     full = dettagli or (0 < len(matches) <= 12)
     for tool in matches:
         schema = _schema(tool)

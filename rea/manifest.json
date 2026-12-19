@@ -1,7 +1,7 @@
 {
   "name": "rea",
   "display_name": "REA - Reverse engineering",
-  "version": "6.8.0",
+  "version": "6.9.0",
   "description": "Reverse engineering con REA e il Ghidra della sandbox: panoramica di binari, decompilazione, analisi di funzioni, stringhe, grafo delle chiamate, bundle web e comportamento a runtime. Ponte ai 230+ strumenti di REA.",
   "command": "python",
   "args": [
@@ -21,5 +21,17 @@
       "risk": "high",
       "impact": "Esegue uno strumento di REA (analisi statica o a runtime di binari, app, processi)."
     }
-  }
+  },
+  "impostazioni": [
+    {
+      "chiave": "REA_DIR",
+      "titolo": "Cartella di REA",
+      "descrizione": "Quella dove hai dato `npm install rea-agents`. Vuota: local_workspace/strumenti/rea."
+    },
+    {
+      "chiave": "REA_GHIDRA_DIR",
+      "titolo": "Cartella di Ghidra",
+      "descrizione": "Quella con ghidraRun.bat. Vuota: local_workspace/strumenti/ghidra_12.2_PUBLIC."
+    }
+  ]
 }

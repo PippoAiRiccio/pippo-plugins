@@ -9,9 +9,11 @@ Due strumenti (REA ne ha oltre 230, qui passano tutti da questi due):
   file vanno dentro la cartella di lavoro.
 
 Flusso tipico su un binario:
-1. rea_strumenti("overview") -> rea_esegui("binary_overview", {"path": "local_workspace/.../app.exe"})
+1. rea_esegui("open_binary", {"path": "<percorso assoluto>/app.exe", "provider_id": "ghidra"}), poi rea_esegui("binary_overview").
+   Un solo file aperto alla volta; alla fine close_binary.
 2. rea_strumenti("function") per decompilare/analizzare le funzioni interessanti (analyze_function, read_function_instructions)
-3. rea_strumenti("string") / "call" per stringhe e grafo delle chiamate.
+3. search_strings (pattern) -> xrefs (address della stringa) -> analyze_function (procedure = indirizzo trovato,
+   detail "complete" per lo pseudocodice).
 
 Note:
 - Il primo uso avvia REA e Ghidra: puo' richiedere un paio di minuti; poi resta pronto.
@@ -19,3 +21,5 @@ Note:
   chiede la tua approvazione.
 - REA puo' anche tracciare processi e app in esecuzione (famiglia "trace"/"capture"): usala con cautela, meglio su
   programmi di prova.
+- Il metodo (da dove partire, come provare un'ipotesi, riconoscere i formati) e' nell'abilita' /reverse_engineering di questo plugin.
+- Cartelle diverse per REA e Ghidra: Impostazioni > Plugin > REA.

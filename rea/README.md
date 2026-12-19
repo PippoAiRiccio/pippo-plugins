@@ -4,7 +4,7 @@
 
 # REA - Reverse engineering
 
-Plugin extra di **P.I.P.P.O. AI** — *Personal Intelligent Perception & Planning Orchestrator AI*. Versione 6.8.0.
+Plugin extra di **P.I.P.P.O. AI** — *Personal Intelligent Perception & Planning Orchestrator AI*. Versione 6.9.0.
 
 ## Cosa fa
 
@@ -12,17 +12,25 @@ REA (Reverse Engineer Anything) collegato a Ghidra: panoramica di binari, decomp
 
 ## Prima di iniziare
 
-- REA in `local_workspace/strumenti/rea` e Ghidra in `local_workspace/strumenti/ghidra_12.2_PUBLIC` (da installare a mano).
+- [REA](https://github.com/morluto/rea) e [Ghidra](https://github.com/NationalSecurityAgency/ghidra), da installare a mano: di serie in `local_workspace/strumenti/rea` e `local_workspace/strumenti/ghidra_12.2_PUBLIC`, oppure dove vuoi scrivendo le cartelle nelle impostazioni del plugin.
 - Java per Ghidra.
 - Da usare solo su software tuo, per ricerca di sicurezza o CTF.
 
 ## Installazione e configurazione
 
 1. In Pippo apri **Impostazioni > Plugin > Repository dei plugin** e premi **Installa** su `rea`: la cartella finisce in `plugins_extra/rea` e i plugin si ricaricano.
-2. Metti REA e Ghidra nelle cartelle indicate.
-3. Chiedi a Pippo *"panoramica del binario local_workspace/prove/app.exe"*: il primo avvio di Ghidra richiede un paio di minuti.
+2. Nella cartella di REA dai `npm install rea-agents --ignore-scripts` (serve Node.js 24 o 26 aggiornato) e scompatta Ghidra nella sua, o scrivi le loro cartelle nelle impostazioni del plugin.
+3. L'abilità **Reverse engineering** arriva con il plugin: si carica da sola quando la richiesta ne parla, o con `/reverse_engineering`.
+4. Chiedi a Pippo *"panoramica del binario local_workspace/prove/app.exe"*: il primo avvio di Ghidra richiede un paio di minuti.
 
-Questo plugin non ha impostazioni da compilare.
+### Impostazioni
+
+Le trovi sotto il plugin in *Impostazioni > Plugin*, oppure dille a Pippo (*"imposta rea"*). Quelle **segrete** vengono cifrate nella cassaforte di Windows con il nome indicato e non si rileggono mai in chiaro; Pippo le salva con `cassaforte.salva_segreto`.
+
+| Impostazione | Cosa | Tipo | Obbligatoria |
+|---|---|---|---|
+| `REA_DIR` | Cartella di REA — Quella dove hai dato `npm install rea-agents`. Vuota: local_workspace/strumenti/rea. | normale | no |
+| `REA_GHIDRA_DIR` | Cartella di Ghidra — Quella con ghidraRun.bat. Vuota: local_workspace/strumenti/ghidra_12.2_PUBLIC. | normale | no |
 
 ## Strumenti
 
@@ -54,9 +62,11 @@ Questa è la guida che Pippo legge insieme agli strumenti (`GUIDA.md`):
 >   file vanno dentro la cartella di lavoro.
 > 
 > Flusso tipico su un binario:
-> 1. rea_strumenti("overview") -> rea_esegui("binary_overview", {"path": "local_workspace/.../app.exe"})
+> 1. rea_esegui("open_binary", {"path": "<percorso assoluto>/app.exe", "provider_id": "ghidra"}), poi rea_esegui("binary_overview").
+>    Un solo file aperto alla volta; alla fine close_binary.
 > 2. rea_strumenti("function") per decompilare/analizzare le funzioni interessanti (analyze_function, read_function_instructions)
-> 3. rea_strumenti("string") / "call" per stringhe e grafo delle chiamate.
+> 3. search_strings (pattern) -> xrefs (address della stringa) -> analyze_function (procedure = indirizzo trovato,
+>    detail "complete" per lo pseudocodice).
 > 
 > Note:
 > - Il primo uso avvia REA e Ghidra: puo' richiedere un paio di minuti; poi resta pronto.
@@ -64,6 +74,8 @@ Questa è la guida che Pippo legge insieme agli strumenti (`GUIDA.md`):
 >   chiede la tua approvazione.
 > - REA puo' anche tracciare processi e app in esecuzione (famiglia "trace"/"capture"): usala con cautela, meglio su
 >   programmi di prova.
+> - Il metodo (da dove partire, come provare un'ipotesi, riconoscere i formati) e' nell'abilita' /reverse_engineering di questo plugin.
+> - Cartelle diverse per REA e Ghidra: Impostazioni > Plugin > REA.
 
 ## Problemi comuni
 
